@@ -1,7 +1,9 @@
 This page collects some notes about NoFlo, such as how to do certain things.
 
 ## Determining the sending node, when an event is received.
-Here is an event handler:
+github branch dbooth-experiments commit 81f64f4756f76c50e95d57492000b1b5a9357239
+
+Here is an event handler that was registered:
 <pre>
 function forwardData(event, payload) {
   var ps = payload;
