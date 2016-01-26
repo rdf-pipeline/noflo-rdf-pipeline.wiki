@@ -36,15 +36,15 @@ Tests whether a state or local cache exists. If it is not possible to determine 
 
 ### Returns:
 
-* Hash that maps vnids to new LMs, indicating which VNI states were potentially updated.  If the new LM for one of those vnids differs from the previous LM for the associated VNI then that indicates that its state changed.  The LM of the current VNI (the vni parameter) is always checked for changes, so there is no need to explicitly return a {vnid, vni} pair for it.  Other vnids not included in the returned object are not checked for state changes.  This means that normal wrappers can simply return {} from fRunUpdater.  Only special wrappers (like split) need to return non-empty hashes.  **TODO:** Decide how to indicate that an updater failed.
+* A normal wrapper should just return the empty hash: {}.  However, special wrappers (notably split) that need to explicitly manipulate VNIs may return a hash that maps vnids to new LMs, indicating which VNI states were potentially updated.  If the new LM for one of those vnids differs from the previous LM for the associated VNI then that indicates that its state changed.  The LM of the current VNI (the vni parameter) is always checked for changes anyway, which is why the fRunUpdater of a normal wrapper does not need to explicitly return a {[vni.vnid]: vni} pair.  Other vnids not included in the returned object are not checked for state changes.   
+
+**TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.
 
 # fUriToNativeName(...) --   _**Not implemented**_  
 
 
 # Node metadata
 
-In addition to specifying the functions listed above, the following properties must be set on the node type that the wrapper implements.
+In addition to specifying the functions listed above, the following properties must be set on the wrapper
 
-##p:defaultContentType
-
-The HTTP Content-Type to be used when serializing a node's _out_, if the p:contentType property is not set on that node. 
+##p:defaultContentType  --   _**Not implemented**_  
