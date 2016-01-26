@@ -1,4 +1,5 @@
 # Introduction
+This page documents the JavaScript version.  See also [perl version](https://github.com/rdf-pipeline/framework/wiki/Wrapper-Interface)
 
 The RDF Pipeline framework is designed to allow new wrappers to be implemented for new node types. A wrapper is provided by implementing the wrapper interface and registering the wrapper, which sets appropriate node metadata. 
 
@@ -22,10 +23,6 @@ A wrapper must implement the following functions. In the descriptions that follo
 
 Tests whether a state or local cache exists. If it is not possible to determine reliably whether an object of this wrapper type exists, then fExists should always return true. This is the case, for example for GraphNode, because the SPARQL standard does not define a reliable way to determine whether a graph exists if it is empty, because empty graphs may be silently and automatically deleted by the SPARQL server.
 
-# fDeserializer(...) --  _**Not implemented**_
-
-# fSerializer(...) --   _**Not implemented**_
-
 # fRunUpdater(...) -- REQUIRED
 
 ### Parameters:
@@ -39,12 +36,3 @@ Tests whether a state or local cache exists. If it is not possible to determine 
 **TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.
 
 Runs the node's updater, to potentially update that node's state.  Special wrappers (notably split) may update the states of other VNIs, but normally an updater only potentially updates the state of the current VNI.  See the above description of the return value for information on how the fRunUpdate can indicate whether or not a VNI's state actually did change.
-
-# fUriToNativeName(...) --   _**Not implemented**_  
-
-
-# Node metadata
-
-In addition to specifying the functions listed above, the following properties must be set on the wrapper
-
-##p:defaultContentType  --   _**Not implemented**_  
