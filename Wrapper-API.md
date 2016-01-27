@@ -27,6 +27,7 @@ Tests whether a state or local cache exists. If it is not possible to determine 
 
 * A normal wrapper should just return the empty hash: {}.  However, special wrappers (notably split) that need to explicitly manipulate VNIs may return a hash that maps vnids to new LMs, indicating which VNI states were potentially updated.  If the new LM for one of those vnids differs from the previous LM for the associated VNI then that indicates that its state changed.  The LM of the current VNI (the vni parameter) is always checked for changes anyway, which is why the fRunUpdater of a normal wrapper does not need to explicitly return a {[vni.vnid]: vni} pair.  Other vnids not included in the returned object are not checked for state changes.   
 
+Runs the node's updater, to potentially update that node's state.  Special wrappers (notably split) may update the states of other VNIs, but normally an updater only potentially updates the state of the current VNI.  See the above description of the return value for information on how the fRunUpdate can indicate whether or not a VNI's state actually did change.
+
 **TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.  But it might be helpful to allow some VNIs of the same node instance to continue processing while others have errors.
 
-Runs the node's updater, to potentially update that node's state.  Special wrappers (notably split) may update the states of other VNIs, but normally an updater only potentially updates the state of the current VNI.  See the above description of the return value for information on how the fRunUpdate can indicate whether or not a VNI's state actually did change.
