@@ -1,15 +1,9 @@
 # Introduction
 This page documents the JavaScript version.  See also [perl version](https://github.com/rdf-pipeline/framework/wiki/Wrapper-Interface)
 
-The RDF Pipeline framework is designed to allow new wrappers to be implemented for new node types. A wrapper is provided by implementing the wrapper interface and registering the wrapper, which sets appropriate node metadata. 
+The RDF Pipeline Framework is designed to allow new wrappers to be implemented for new node types. A wrapper is provided by implementing the wrapper interface and registering the wrapper with the Framework.   **TODO:** Decide now to register the wrapper with the Framework.
 
-# Wrapper Functions
-
-A wrapper must implement the following functions. In the descriptions that follow, there are three kinds of names:
-
-* **URIs**, which are used to uniquely identify pipeline nodes and maybe some other things.  _**Not implemented**_
-* **Filenames**, which identify files.    _**Not implemented**_
-* **Native names**, which may be URIs, filenames or some other kind of names, depending on what kind of wrapper is used. Native names are used by the wrapper to uniquely identify node states (or local caches of states). For example, a FileNode works with files, so a FileNode native name is a filename. A GraphNode works with RDF named graphs, so a GraphNode native name is a URI of an RDF named graph. Internally, a native name is always represented as a string.     _**Implemented as JavaScript object references**_
+A wrapper must implement the following functions. 
 
 # fExists(...) -- REQUIRED
 
