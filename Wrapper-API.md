@@ -1,7 +1,7 @@
 # Introduction
 This page documents the JavaScript version.  See also [perl version](https://github.com/rdf-pipeline/framework/wiki/Wrapper-Interface)
 
-The RDF Pipeline Framework is designed to allow new wrappers to be implemented for new node types. A wrapper is provided by implementing the wrapper interface and registering the wrapper with the Framework.   **TODO:** Decide now to register the wrapper with the Framework.
+The RDF Pipeline Framework is designed to allow new wrappers to be implemented for new node types. A wrapper is provided by implementing the wrapper interface and registering the wrapper with the Framework.   **TODO:** Decide how to register the wrapper with the Framework.
 
 A wrapper must implement the following functions. 
 
