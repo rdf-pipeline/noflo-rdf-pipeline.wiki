@@ -29,5 +29,5 @@ Tests whether a state or local cache exists. If it is not possible to determine 
 
 Runs the node's updater, to potentially update given VNI's state.  Special wrappers (notably split) may update the states of other VNIs, but normally an updater potentially updates only the state of the current VNI.  See the above description of the return value for a description of how the fRunUpdate can indicate whether or not a VNI's state actually did change.
 
-**TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.  But it might be helpful to allow some VNIs of the same node instance to continue processing while others have errors.
+**TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.  
 
