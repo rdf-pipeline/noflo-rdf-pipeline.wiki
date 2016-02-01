@@ -31,3 +31,17 @@ Runs the node's updater, to potentially update given VNI's state.  Special wrapp
 
 **TODO:** Decide how to indicate that an updater failed.  Maybe just let the fRunUpdater throw an error.  
 
+# fDestroyState(...) -- REQUIRED
+
+### Parameters:
+
+* **state** -- Reference to a JS State object representing a state -- i.e., the state.data property of a VNI State object.
+
+### Returns:
+
+* Nothing.
+
+Destroys the given State object, cleaning up resources as needed for this wrapper.
+
+The wrapper may need a corresponding function for creating a state, but it is not a part of the wrapper API because the underlying Framework does not need to call it.  This is because the wrapper will already be able to know whether a node's State exists (because the wrapper already implements fExists), so it can create the state if needed when fRunUpdater is called.
+
