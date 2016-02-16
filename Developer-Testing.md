@@ -1,6 +1,10 @@
-All RDF pipeline software should have unit tests covering both the expected paths and error paths.  For testing, we are currently using the [Mocha library](https://mochajs.org/) with the [Chai assertion library](http://chaijs.com/), and [Sinon.JS](http://sinonjs.org/) spies and stubs.  We are using the Istanbul library to track code coverage. 
+All RDF pipeline software should have unit tests covering both the expected paths and error paths.  For testing, we are currently using the [Mocha library](https://mochajs.org/) with the [Chai assertion library](http://chaijs.com/), and [Sinon.JS](http://sinonjs.org/) spies and stubs.  We are using the Istanbul library to track code coverage.  Both Mocha and Istanbul should be installed globally to enable easy use across many projects: 
 
-For instructions on installing the noflo-components and running tests, please refer to [Noflo Component README](https://github.com/rdf-pipeline/noflo-rdf-components/blob/master/README.md).
+    sudo npm install -g mocha
+    sudo npm install -g istanbul
+
+
+For more instructions on installing the noflo-components and running tests, please refer to [Noflo Component README](https://github.com/rdf-pipeline/noflo-rdf-components/blob/master/README.md).
 
 ## Developing Tests
 
