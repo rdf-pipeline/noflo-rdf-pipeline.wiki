@@ -5,8 +5,10 @@ See the [Installation](./Installation) wiki page if you haven't. You can test th
 
 We also assume that you know the gist of:
 
-1. node/javascript generally
-2. [flow based programming](https://en.wikipedia.org/wiki/Flow-based_programming)
+1. javascript (generally)
+2. node and npm to install noflojs and any additional modules of interest
+3. [flow based programming](https://en.wikipedia.org/wiki/Flow-based_programming)
+ 
 
 
 This "Getting Started" page shows you how to:
