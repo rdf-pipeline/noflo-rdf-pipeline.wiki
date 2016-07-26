@@ -1,8 +1,8 @@
-The RDF pipeline is <reiterate, tbs, orient the reader if that got here out of order.>.
+The RDF pipeline is [reiterate, tbs, orient the reader if that got here out of order].
 
-We assume you have installed the noflo and the RDF pipeline code. See the [Installation] wiki page if you haven't. You can test that your installation is working <how?>.
+We assume you have installed the [noflojs](http://noflojs.org/) and the [RDF pipeline](./Installation) code. See the [Installation](./Installation) wiki page if you haven't. You can test that your installation is working [how?].
 
-We also assume that you know the gist and basics of:
+We also assume that you know the gist of:
 
 1. node/javascript generally 
 
