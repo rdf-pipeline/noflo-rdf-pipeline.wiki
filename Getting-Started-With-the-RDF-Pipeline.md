@@ -4,7 +4,7 @@ We assume you have installed the [noflojs](http://noflojs.org/) and the [RDF pip
 
 We also assume that you know the gist of:
 
-1. node/javascript generally 
+1. node/javascript generally
 
 This "Getting Started" page shows you how to:
 
