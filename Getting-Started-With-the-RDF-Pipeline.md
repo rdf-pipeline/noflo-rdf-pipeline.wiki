@@ -39,7 +39,7 @@ A longer and better description is [here](http://noflojs.org/documentation/) whi
 This is enough to start: noflo graphs are composed of components that are "hooked up". Hook them up right and you can compute useful stuff.
 
 
-## Run an existing "flow"
+## Run A Graph
 
 Noflojs has a nifty programming tool to create graphs. Initially, we're going to avoid it and do a few graphs "by hand".
 
