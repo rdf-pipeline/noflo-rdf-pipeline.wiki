@@ -34,7 +34,9 @@ This is a lot to know. But you don't have to know a lot to get started. With all
 A "flow based program" is based on nodes, instanciated from components, which are linked together into a graph. The graph is "started" or run. Data flows into the input ports of some of the nodes,
 (usually) transformed in some way and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream". The data is then thought to "flow" through the
 nodes of the graph in an "opportunistic" way as input becomes available. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in the graph.
-That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: truthiness check needed]
+That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: truthiness check needed].
+A longer and better description is [here](http://noflojs.org/documentation/) which includes more terminology and more distinctions.
+This is enough to start: noflo graphs are composed of components that are "hooked up". Hook them up right and you can compute useful stuff.
 
 
 ## Run an existing "flow"
