@@ -45,6 +45,9 @@ Noflojs has a nifty programming tool to create graphs. Initially, we're going to
 
 We'll start with a simple "Hello, World" graph using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also.
 
+
+First, let's create the graph.
+
 ```bash
 cat graph/lpi0.fbp << EOF
 # graph/lpi0.fbp
@@ -52,11 +55,20 @@ cat graph/lpi0.fbp << EOF
 EOF
 ```
 
-This will print a (constant) string to standard output. Let's run it.
+Second, convince yourself it's really there. Later we'll learn about error reporting:
+```bash
+cat graphs/lpi0.fbp 
+# graph/lip0.fbp
+'Hello, LPI!' -> IN Display(Output)
+```
+
+This graph will print a (constant) string to standard output. Let's run it.
 
 A short caviat. I have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
 Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples.
 
+
+Third, let's make sure we can run the noflo server with a nodejs that we expect:
 
 ```bash
 $ type -p node  # dude, where's my node?
@@ -67,8 +79,14 @@ v4.2.2
 
 $ type -p noflo-server # dude, where's my noflo-server?
 /home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
+```
 
 
+Fourth let's run the graph `lpi0.fbp`. Noflo is a service running on the default port 8080 (the port can be set with a switch).
+It will announce various things its doing as it spins up. It will load your graph. It will then start it.
+
+
+```bash
 $ noflo-server --graph graphs/lpi0.fbp
 Reading graph from /home/mcarifio/src/rdf-pipeline/noflo-server/graphs/lpi0.fbp
 NoFlo runtime 0.5 listening at ws://localhost:8080
