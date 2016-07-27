@@ -41,5 +41,45 @@ This is enough to start: noflo graphs are composed of components that are "hooke
 
 ## Run an existing "flow"
 
+Noflojs has a nifty programming tool to create graphs. Initially, we're going to avoid it and do a few graphs "by hand".
+
+We'll start with a simple "Hello, World" graph using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also.
+
+```bash
+cat graph/lpi0.fbp << EOF
+# graph/lpi0.fbp
+'Hello, LPI!' -> IN Display(Output)
+EOF
+```
+
+This will print a (constant) string to standard output. Let's run it.
+
+A short caviat. I have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
+Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples.
+
+
+```bash
+$ type -p node  # dude, where's my node?
+/home/mcarifio/.nvm/versions/node/v4.2.2/bin/node
+
+$ node --version # yup, that's the version
+v4.2.2
+
+$ type -p noflo-server # dude, where's my noflo-server?
+/home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
+
+
+$ noflo-server --graph graphs/lpi0.fbp
+Reading graph from /home/mcarifio/src/rdf-pipeline/noflo-server/graphs/lpi0.fbp
+NoFlo runtime 0.5 listening at ws://localhost:8080
+NoFlo UI is available at http://localhost:8080/
+Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
+Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+Hello, LPI!
+```
+
+Yes, we see `Hello, LPI`.
+
+
 ## Go With Your Own Flow
 
