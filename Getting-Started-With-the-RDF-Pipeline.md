@@ -23,12 +23,18 @@ We also assume that you know the gist of:
 4. [flow based programming (paywall)](https://www.amazon.com/dp/B004PLO66O) and its [support in noflo](http://www.jpaulmorrison.com/fbp/noflo.html).
    (This is more advanced and can await later review.)
 
-This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and start the engine. 
+This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and let's get into the flow.
 
 
 
+# Hello, Noflo-Server
+
+A "flow based program" is based on parts, or components, which are linked together into a graph. The graph is "started" or run. Data flows into the input ports of some of the parts (henceforth nodes),
+are often transformed in some way and then flow into the output ports of those nodes. The output of one node can serve the input of another and so forth. The data is then thought to "flow" through the
+graph in an "opportunistic" way. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in a graph. That makes them easier to design, implement and test.
 
 
-This "Getting Started" page shows you how to:
+## Run an existing "flow"
 
-1. Run an existing pipeline
+## Go With Your Own Flow
+
