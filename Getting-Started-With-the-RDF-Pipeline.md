@@ -8,7 +8,7 @@ language or system can be used as long as it reads from standard input, writes t
 We offer examples using several programming models (e.g. Java, or ECMA 5.1 over node) for demonstration purposes.
 
 We assume you have installed [noflojs](http://noflojs.org/) and the [RDF pipeline](./Installation) code (the pipeline is layered over noflojs, in turn layered over node).
-See the [Installation](./Installation) wiki page to learn how. You can test that your installation is working [how?].
+See the [Installation](./Installation) wiki page to learn how.
 
 
 # Prerequisites
@@ -28,11 +28,54 @@ We also assume that you know the gist of:
 This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and let's get into the flow.
 
 
+# Smoketest
+
+The simplest graph to run has no has no nodes and no edges, and therefore doesn't do anything. It's usefulness is to test that the noflo server and user interface will spin up.
+Once you know the noflo engine will spin up, your own graphs will be easier to debug.
+
+A few brief caviats:
+
+1. I personally have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
+Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples.
+2. The next set of commands make sure you are running the version of node you expect and the version of
+the noflo server you expect. You may have to issue slightly different commands. Mine are bash 4 specific.
+3. You may want to race ahead immediately. I suggest you don't. Noflo is powerful, but has several moving parts. Be methodical. 
+
+First, let's make sure we can run the noflo server with a nodejs that we expect:
+
+```bash
+$ type -p node  # dude, where's my node?
+/home/mcarifio/.nvm/versions/node/v4.2.2/bin/node
+
+$ node --version # yup, that's the version
+v4.2.2
+
+$ type -p noflo-server # dude, where's my noflo-server?
+/home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
+```
+
+If your shell found the executables you expected and you got versions you expected, let's run an empty graph. Next, run noflo with no input:
+
+```bash
+# noflo-server --graph graphs/none.json  # graph 'graph/none.json' doesn't exist
+NoFlo runtime 0.5 listening at ws://localhost:8080
+NoFlo UI is available at http://localhost:8080/
+Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
+Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+```
+
+Third, point your webbrowser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished.
+
+Fourth, click on the `default\main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation looks sane and you
+can (probably) create and run graphs. Let's run a graph next (exit the command above).
+
+
 
 # Hello, Noflo-Server
 
 A "flow based program" is based on nodes, instanciated from components, which are linked together into a graph. The graph is "started" or run. Data flows into the input ports of some of the nodes,
-(usually) transformed in some way and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges. The data is then thought to "flow" through the
+(usually) transformed in some way and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges. The edges convey the data whenever its available.
+The data is then thought to "flow" through the
 nodes of the graph in an "opportunistic" way as input becomes available. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in the graph.
 That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: truthiness check needed].
 A longer and better description is [here](http://noflojs.org/documentation/) which includes more terminology and more distinctions.
@@ -41,10 +84,10 @@ This is enough to start: noflo graphs are composed of components that are "hooke
 
 ## Run A Graph
 
-Noflojs has a nifty programming tool to create graphs. Initially, we're going to avoid it and do a few graphs "by hand".
+Noflojs has a nifty programming tool to create graphs, which you ran above. Initially, we're going to avoid the graphic user interface and do a graph "by hand".
 
-We'll start with a simple "Hello, World" graph using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also.
-
+We'll start with a simple "Hello, World" graph using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also, but create the graph directly using the programming tool.
+This example is largely stolen from the noflo documentation, but it serves as a useful way to test your noflo installation with a graph.
 
 First, let's create the graph.
 
@@ -62,28 +105,11 @@ cat graphs/lpi0.fbp
 'Hello, LPI!' -> IN Display(Output)
 ```
 
-This graph will print a (constant) string to standard output. Let's run it.
-
-A short caviat. I have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
-Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples.
+This graph will print a (constant) string to standard output.
 
 
-Third, let's make sure we can run the noflo server with a nodejs that we expect:
-
-```bash
-$ type -p node  # dude, where's my node?
-/home/mcarifio/.nvm/versions/node/v4.2.2/bin/node
-
-$ node --version # yup, that's the version
-v4.2.2
-
-$ type -p noflo-server # dude, where's my noflo-server?
-/home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
-```
-
-
-Fourth let's run the graph `lpi0.fbp`. Noflo is a service running on the default port 8080 (the port can be set with a switch).
-It will announce various things its doing as it spins up. It will load your graph. It will then start it.
+Fourth let's run the graph `lpi0.fbp`. As you saw above, noflo is a service running on the default port 8080 (the port can be set with a switch).
+It will announce various things its doing as it spins up. It will load your graph. It will then start it. We saw this above, but now we'll pay a little more attention.
 
 
 ```bash
@@ -108,12 +134,12 @@ What just happened? The noflo server:
 6. Ran the `main` graph. One of the nodes in that graph wrote to standard output (`Display(Output)`).
 
 Graphs can also be specified using JSON. A json graph is more verbose than the flow-based programming (`.fbp`), but it's what the noflo-ui builder will produce.
-In general, when you are programming graphs, I anticipate you'll use the UI builder directly rather than fiddling with graphs directly. Right now, we're just saying hello to the world.
+In general, when you are programming graphs, I anticipate you'll use the UI builder directly rather than editing files directly. Right now, we're just saying hello to the world.
+
+## Hello, Directly
 
 Let's do `Hello, LPI in JSON`:
 
 
 
-
-## Go With Your Own Flow
-
+## 
