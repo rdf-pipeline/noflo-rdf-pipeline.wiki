@@ -15,8 +15,8 @@ See the [Installation](./Installation) wiki page to learn how.
 
 We also assume that you know the gist of:
 
-1. [javascript](https://es5.github.io/), [json](http://www.json.org/) and [jsonld](http://json-ld.org/) to review the pipeline components and one of the translation examples
-2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest
+1. [javascript](https://es5.github.io/), [json](http://www.json.org/), [jsonld](http://json-ld.org/) and (eventually) [json-schema](http://json-schema.org/documentation.html) to review the pipeline components and one of the translation examples.
+2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest.
 3. [gruntjs](http://gruntjs.com/), a javascript task runner. You can live without knowing much grunt, but as you progress with the RDF pipeline, you might want to
    add your own tasks.
 3. [The Resource Description Framework (RDF)](https://www.w3.org/RDF/), at least [the highlights](http://dbooth.org/2015/key/key-slides.pdf).
@@ -24,9 +24,7 @@ We also assume that you know the gist of:
    (This is more advanced and can await later review.)
 5. [Noflojs](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will "run".
     
-
 This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and let's get into the flow.
-
 
 # Smoketest
 
