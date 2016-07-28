@@ -96,7 +96,23 @@ Default permissions are protocol:component, protocol:runtime, protocol:graph, pr
 Hello, LPI!
 ```
 
-Yes, we see `Hello, LPI`.
+Yes, we see `Hello, LPI` on standard output of the noflo server process.
+
+What just happened? The noflo server:
+
+1. Spun up.
+2. Read the .fbp graph directed in the command line (`Reading graph ...`)
+3. Loaded a runtime (`NoFlo runtime ...`) (TODO, components?)
+4. Loaded a UI at `localhost:8080`, the default service (`NoFlo UI ...`)
+5. Did some other stuff I don't yet understand (TODO: understand it)
+6. Ran the `main` graph. One of the nodes in that graph wrote to standard output (`Display(Output)`).
+
+Graphs can also be specified using JSON. A json graph is more verbose than the flow-based programming (`.fbp`), but it's what the noflo-ui builder will produce.
+In general, when you are programming graphs, I anticipate you'll use the UI builder directly rather than fiddling with graphs directly. Right now, we're just saying hello to the world.
+
+Let's do `Hello, LPI in JSON`:
+
+
 
 
 ## Go With Your Own Flow
