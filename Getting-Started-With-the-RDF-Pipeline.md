@@ -10,22 +10,39 @@ We offer examples using several programming models (e.g. Java, or ECMA 5.1 over 
 We assume you have installed [noflojs](http://noflojs.org/) and the [RDF pipeline](./Installation) code (the pipeline is layered over noflojs, in turn layered over node).
 See the [Installation](./Installation) wiki page to learn how.
 
+# Reader Motivation
+
+We assume you want to learn about the rdf-pipeline to eventually write applications that make use of the framework. There's a lot to this, but we start with small steps.
+We hope to round out this page with others over time that get you closer to writing your own applications based on the flow-based programming style [TODO: vague, need a little more here]
+
 
 # Prerequisites
 
-We also assume that you know the gist of:
+We assume that you are familiar with:
 
-1. [javascript](https://es5.github.io/), [json](http://www.json.org/), [jsonld](http://json-ld.org/) and (eventually) [json-schema](http://json-schema.org/documentation.html) to review the pipeline components and one of the translation examples.
-2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest.
+1. [javascript](https://es5.github.io/), [json](http://www.json.org/), [jsonld](http://json-ld.org/) and (eventually) [json-schema](http://json-schema.org/documentation.html) to review the pipeline components and some of the translation examples.
+2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest for your own application development.
 3. [gruntjs](http://gruntjs.com/), a javascript task runner. You can live without knowing much grunt, but as you progress with the RDF pipeline, you might want to
-   add your own tasks.
+   add your own tasks. (Currently the installation doesn't specifically use grunt, but that's a temporary measure and will eventually change.)
 3. [The Resource Description Framework (RDF)](https://www.w3.org/RDF/), at least [the highlights](http://dbooth.org/2015/key/key-slides.pdf).
 4. [flow based programming (paywall)](https://www.amazon.com/dp/B004PLO66O) and its [support in noflo](http://www.jpaulmorrison.com/fbp/noflo.html).
    (This is more advanced and can await later review.)
 5. [Noflojs](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will "run".
     
-This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and let's get into the flow.
+This is a lot to know. But you don't have to know a lot to get started. We try to summarize the important points of our supporting technologies when we get to them, so you don't have to guess.
+With all this orientation in mind, buckle in and let's get into the flow.
     
+# Flow-based Programming in a Paragraph
+    
+A "flow based program" is based on nodes, instanciated from components, which are linked together into a graph. The graph is "started" or run. Data flows into the input ports of some of the nodes,
+are (usually) transformed in some way, and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges.
+The edges convey the data whenever its available. The data is then thought to "flow" through the
+nodes of the graph in an "opportunistic" way as input becomes available. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in the graph.
+That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: truthiness check needed].
+A longer and better description is [here](http://noflojs.org/documentation/) which includes more terminology and more distinctions.
+This is enough to start: noflo graphs are composed of components that are "hooked up". Hook 'em up right and you can compute useful stuff.
+
+
 # Smoketest
 
 The simplest graph to run has no has no nodes and no edges, and therefore doesn't do anything. It's usefulness is to test that the noflo server and user interface will spin up.
@@ -36,10 +53,10 @@ A few brief caviats:
 1. I personally have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
 Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples. Because I use nvm, the paths reported below might be different from yours, especially if you've installed node
 using a package manager like `apt`, `snappy` or `yum`.
-2. The next set of commands make sure you are running the version of node you expect and the version of
-the noflo server you expect. You may have to issue slightly different commands. Mine are bash 4 specific.
+2. The next set of commands make sure you are running the version of node you expect and the version of the noflo server you expect. You may have to issue slightly different commands. Mine are bash 4 specific.
 3. You may want to race ahead immediately. I suggest you don't. Noflo is powerful, but has several moving parts. Be methodical.
-4. Noflo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small, bottom up steps" approach mitigates some of that potential confusion.
+4. Noflo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small, bottom up steps" approach mitigates some of that potential confusion,
+especially if you are used to other servers that do the logging.
 
 First, let's make sure we can run the noflo server with a nodejs that we expect:
 
@@ -66,28 +83,23 @@ Default permissions are protocol:component, protocol:runtime, protocol:graph, pr
 
 Third, point your webbrowser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished.
 
-Fourth, click on the `default\main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation looks sane and you
+Fourth, click on the `default\main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
 can (probably) create and run graphs. Let's run a graph next (exit the command above).
 
 
 
 # Hello, Noflo-Server
 
-A "flow based program" is based on nodes, instanciated from components, which are linked together into a graph. The graph is "started" or run. Data flows into the input ports of some of the nodes,
-(usually) transformed in some way and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges. The edges convey the data whenever its available.
-The data is then thought to "flow" through the
-nodes of the graph in an "opportunistic" way as input becomes available. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in the graph.
-That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: truthiness check needed].
-A longer and better description is [here](http://noflojs.org/documentation/) which includes more terminology and more distinctions.
-This is enough to start: noflo graphs are composed of components that are "hooked up". Hook them up right and you can compute useful stuff.
-
+In this section, we'll run a two node graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
 
 ## Run A Graph
 
-Noflojs has a nifty programming tool to create graphs, which you ran above. Initially, we're going to avoid the graphic user interface and do a graph "by hand".
+Noflojs has a nifty programming tool to create graphs, which you ran above. There was just no graph to edit. Initially, we're going to avoid the graphic user interface and do this graph "by hand". Unless you're a Vulcan, you won't generally hand-edit graphs, but you should know
+what they look like and where they're generally kept.
 
 We'll start with a simple "Hello, World" graph using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also, but create the graph directly using the programming tool.
-This example is largely stolen from the noflo documentation, but it serves as a useful way to test your noflo installation with a graph.
+This example is largely stolen from the noflo documentation, but it serves as a useful way to test your noflo installation with a graph. The so called `.fbp` format is a more concise and easier to visualize in my opinion, but noflo-ui
+traffics in .json, so its good to grok both.
 
 First, let's create the graph.
 
