@@ -96,7 +96,7 @@ So far: noflo runs. Let's run a graph next.
 
 # Hello, Noflo-Server
 
-In this section, we'll run a two node graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
+In this section, we'll run a two node, one edge graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
 
 ## Run A Graph
 
@@ -154,12 +154,20 @@ What just happened? The noflo server:
 Graphs can also be specified using JSON. A json graph is more verbose than the flow-based programming (`.fbp`), but it's what the noflo-ui builder will produce.
 In general, when you are programming graphs, I anticipate you'll use the UI builder directly rather than editing files directly. Right now, we're just saying hello to the world.
 
+Here's what the graph looks like in the user interface:
+
+![hello, lpi](images/hello-lpi.png)
+
 So far: we can run simple graphs.
 
-## Hello, Directly
 
-Let's do `Hello, LPI in JSON`:
 
+
+
+
+## Hello JSON via the User Interface
+
+In this section, we'll create a simple graph using the noflo user interface. It's similar to what we created by hand.
 
 
 ## 
