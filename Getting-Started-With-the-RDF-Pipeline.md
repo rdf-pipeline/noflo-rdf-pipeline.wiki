@@ -96,7 +96,7 @@ So far: noflo runs. Let's run a graph next.
 
 # Hello, Noflo-Server
 
-In this section, we'll run a two node, one edge graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
+In this section, we'll run a one node, no edge graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
 
 ## Run A Graph
 
@@ -165,9 +165,74 @@ So far: we can run simple graphs.
 
 
 
-## Hello JSON via the User Interface
+# Hello JSON via the User Interface
 
-In this section, we'll create a simple graph using the noflo user interface. It's similar to what we created by hand.
+In this section, we'll create a simple graph using the noflo user interface using the nifty user interface alluded to above. It's similar to what we created by hand in the previous section.
+
+## Run Redux
+
+First, let's create a graph using the user interface. As before it will be a one node graph with no edges. First, we'll create an "empty" JSON graph `graph/hello.json`.
+This will be the graph we build up.
+
+```bash
+echo '{}' > graphs/hello.json
+noflo-server --graph graphs/hello.json
+NoFlo runtime 0.5 listening at ws://localhost:8080
+NoFlo UI is available at http://localhost:8080/
+Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
+Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+```
+
+
+Second, opening up `http://localhost:8080/` we select the `CORE/Output' component to create a node in the graph. It's `in` port is specified to be the string literal "Hello, JSON". It looks like this:
+
+![noflo ui without a graph](images/hello-json.png)
+
+
+Third, having set up the graph, we run it. At the command line we see:
+
+
+```bash
+noflo-server --graph graphs/hello.json
+NoFlo runtime 0.5 listening at ws://localhost:8080
+NoFlo UI is available at http://localhost:8080/
+Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
+Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+Hello, JSON!
+```
+
+Note that we selected the component that write to standard output. In a later exercise, we'll write to the user interface directly.
+
+Finally we exit with `control-C` and find that noflo has saved a graph for us:
+
+```bash
+cat graphs/hello.json
+{
+  "properties": {},
+  "inports": {},
+  "outports": {},
+  "groups": [],
+  "processes": {
+    "core/Output_p4k5c": {
+      "component": "core/Output",
+      "metadata": {
+        "label": "Output",
+        "x": 334,
+        "y": 100
+      }
+    }
+  },
+  "connections": [
+    {
+      "data": "Hello, JSON!",
+      "tgt": {
+        "process": "core/Output_p4k5c",
+        "port": "in"
+      }
+    }
+  ]
+}
+```
 
 
 ## 
