@@ -25,7 +25,7 @@ We also assume that you know the gist of:
 5. [Noflojs](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will "run".
     
 This is a lot to know. But you don't have to know a lot to get started. With all this orientation in mind, buckle in and let's get into the flow.
-
+    
 # Smoketest
 
 The simplest graph to run has no has no nodes and no edges, and therefore doesn't do anything. It's usefulness is to test that the noflo server and user interface will spin up.
@@ -34,10 +34,12 @@ Once you know the noflo engine will spin up, your own graphs will be easier to d
 A few brief caviats:
 
 1. I personally have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
-Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples.
+Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version. As do these examples. Because I use nvm, the paths reported below might be different from yours, especially if you've installed node
+using a package manager like `apt`, `snappy` or `yum`.
 2. The next set of commands make sure you are running the version of node you expect and the version of
 the noflo server you expect. You may have to issue slightly different commands. Mine are bash 4 specific.
-3. You may want to race ahead immediately. I suggest you don't. Noflo is powerful, but has several moving parts. Be methodical. 
+3. You may want to race ahead immediately. I suggest you don't. Noflo is powerful, but has several moving parts. Be methodical.
+4. Noflo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small, bottom up steps" approach mitigates some of that potential confusion.
 
 First, let's make sure we can run the noflo server with a nodejs that we expect:
 
@@ -55,7 +57,7 @@ $ type -p noflo-server # dude, where's my noflo-server?
 If your shell found the executables you expected and you got versions you expected, let's run an empty graph. Next, run noflo with no input:
 
 ```bash
-# noflo-server --graph graphs/none.json  # graph 'graph/none.json' doesn't exist
+# noflo-server --graph graphs/none.json  # graph file 'graph/none.json' doesn't exist
 NoFlo runtime 0.5 listening at ws://localhost:8080
 NoFlo UI is available at http://localhost:8080/
 Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
