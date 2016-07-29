@@ -87,7 +87,7 @@ Third, point your webbrowser at `http://localhost:8080/`. You should see no node
 
 ![noflo ui without a graph](images/empty-ui.png)
 
-Fourth, click on the `default\main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
+Fourth, click on the `default/main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
 can probably create and run graphs. Exit the service above with say `control-C`.
 
 So far: noflo runs. Let's run a graph next.
