@@ -184,7 +184,7 @@ Default permissions are protocol:component, protocol:runtime, protocol:graph, pr
 ```
 
 
-Second, opening up `http://localhost:8080/` we select the `CORE/Output' component to create a node in the graph. It's `in` port is specified to be the string literal "Hello, JSON". It looks like this:
+Second, opening up `http://localhost:8080/` we select the `CORE/Output` component to create a node in the graph. It's `in` port is specified to be the string literal "Hello, JSON". It looks like this:
 
 ![noflo ui without a graph](images/hello-json.png)
 
@@ -233,6 +233,8 @@ cat graphs/hello.json
   ]
 }
 ```
+
+The JSON rendition is somewhat more verbose than the `.fbp` one-liner above, but it describes the same thing.
 
 
 ## 
