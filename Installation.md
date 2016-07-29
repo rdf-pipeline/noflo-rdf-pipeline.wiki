@@ -33,4 +33,4 @@ npm link # sudo npm link if you've installed node with a package manager
 npm link noflo-rdf-components
 ```
 
-This all needs testing and additional explaination.
+(This all needs testing and additional explaination.)

@@ -85,7 +85,7 @@ Default permissions are protocol:component, protocol:runtime, protocol:graph, pr
 
 Third, point your webbrowser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
-![](images/empty-ui.png)
+![noflo ui without a graph](images/empty-ui.png)
 
 Fourth, click on the `default\main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
 can probably create and run graphs. Exit the service above with say `control-C`.
