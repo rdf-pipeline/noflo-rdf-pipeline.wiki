@@ -247,7 +247,7 @@ We were able to write to standard output.
 
 In this section, we'll create a graph with several nodes and edges that transforms data. This is more like a pipeline. It's prototypical of the kinds of applications you'll write.
 
-The example will read from a file in `.jsonld` format, extract a section of the file, write it to intermediate locations and then summarize the computation. Each node in the pipeline is javascript component. Some of the components are "core" in that
+The example will read from a file in `.jsonld` format, extract a section of the file, write it to intermediate locations and then summarize the computation. Each node in the pipeline is a javascript component. Some of the components are "core" in that
 they come with noflo. Other's come with the Legacy Pipeline Interface. They are "hooked together" into a flow based program.
 
 ## Wire It Up
@@ -257,7 +257,8 @@ We'll do each node and edge in turn:
 1. Add the _rdf-components/Read-Content_ component by clicking on the "Default Main" link in the upper left hand corner of the page and typing the first few letters _Read-_.  Click on the full component name to select it and drag it to wherever you like on the page.
 [[images/Add-Read-Content-Component.png]]
 
-2. Configure the _Read Content_ to read file test/data/cmumps-patient7.jsonld  by double clicking on the component.  A configuration view will appear in the upper left hand corner.  Click into the File field and type in this file path: data/test/cmumps-patient7.jsonld ,  
+2. Configure the _Read Content_ to read file [test/data/cmumps-patient7.jsonld](https://github.com/rdf-pipeline/translators/blob/master/data/fake_cmumps/patient-7/cmumps-patient7.jsonld)  by double clicking on the component.
+A configuration view will appear in the upper left hand corner.  Click into the File field and type in this file path: `data/test/cmumps-patient7.jsonld` (TODO: get these relative pathnames right. When the noflo server runs, what's the present working directory?)
 [[images/Set-Read-Content-File.png]]
 
 3. Add the _rdf-components/Parse-Json_ component by clicking on the "Default Main" link in the upper left hand corner of the page and typing the first few letters _Parse-_.  Click on the full component name to select it and drag it to wherever you like on the page.
@@ -290,3 +291,10 @@ wc /tmp/fhir.txt /tmp/cmumps.txt
      108     473    4620 total
 
 12. Terminate the noflo-server by entering a control-C.
+
+So far: we've done a "load and extract" program. It's convenient that the input data is in jsonld format, nonetheless we still need a component that understnd the semantics of the input and can extract the demographics. In general, as an application developer, you know your data's layout and format.
+LPI simplifies the plumbing and lets you reuse commonly occurring patterns.
+
+# Conclusion
+
+You've completed the walkthrough. You got the simplest graph to run (no nodes, no edges), a few "hello" graphs to run and finally something simple but representative, a graph that extracts some data.
