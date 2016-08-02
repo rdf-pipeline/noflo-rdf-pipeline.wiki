@@ -50,4 +50,4 @@ npm link noflo-rdf-components
 
 (This all needs testing and additional explaination.)
 
-After you have installed the parts, you can move on to [Getting Started](Getting-Started-With-the-RDF-Pipeline.md) to get started.
+After you have installed the parts, you can move on to [Getting Started](Getting-Started-With-the-RDF-Pipeline) to get started.
