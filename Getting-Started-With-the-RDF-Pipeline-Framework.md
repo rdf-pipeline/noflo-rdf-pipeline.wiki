@@ -1,11 +1,7 @@
 # Quick Introduction
 
-The RDF pipeline is part of a larger research effort to extract all DoD health record data and metadata with full fidelity,
-using open standards, for any future use.
-The RDF pipeline (this github project and it's sibling projects) is part of that larger effort.  It assists software clients in transforming
-sourced data into other formats (e.g. json, xml, jsonld or FHIR) in a pluggable, loosely coupled way. Any programming
-language or system can be used as long as it reads from standard input, writes to standard output and reports on standard error.
-We offer examples using several programming models (e.g. Java, or ECMA 5.1 over node) for demonstration purposes.
+The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  Typically a pipeline will perform some kind of data integration and translation.  It assists software clients in transforming
+sourced data into other formats (e.g. json, xml, jsonld or FHIR) in a pluggable, loosely coupled way. This version is implemented in JavaScript/EcmaScript and node.js; the [original version](https://github.com/rdf-pipeline/framework) was implemented in Perl and Apache.
 
 We assume you have installed [noflojs](http://noflojs.org/) and the [RDF pipeline](./Installation) code (the pipeline is layered over noflojs, in turn layered over node).
 See the [Installation](./Installation) wiki page to learn how.
@@ -13,8 +9,8 @@ See the [Installation](./Installation) wiki page to learn how.
 # Reader Motivation
 
 We assume you want to learn about the rdf-pipeline to eventually write applications that make use of the framework. There's a lot to this, but we start with small steps.
-We hope to round out this page with others over time that get you closer to writing your own applications based on the flow-based programming style. Our approach is a sequence of
-"walk-through" starting with the simplest and progressing to something of interest and usefulness without becoming overwhelming. [TODO: still too shallow]
+This page presents a sequence of
+"walk-throughs" starting with the simplest and progressing to something of interest and usefulness without becoming overwhelming.
 
 
 # Prerequisites
