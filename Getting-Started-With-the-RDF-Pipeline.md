@@ -30,7 +30,9 @@ We assume that you are familiar with:
 4. [flow based programming (paywall)](https://www.amazon.com/dp/B004PLO66O) and its [support in noflo](http://www.jpaulmorrison.com/fbp/noflo.html).
    (This is more advanced and can await later review.)
 5. [Noflojs](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will run/execute/evaluate.
-    
+6. [VirtualBox](http://www.virtualbox.org/) Optionally, if you want to install noflo on a virtual machine, we will (very tersely!) summarize how spin up a virtual machine that you can ssh into.
+
+
 This is a lot to know. But you don't have to know a lot to get started. We try to summarize the important points of our supporting technologies when we use them, so you don't have to guess the "touchpoints."
 With all this orientation in mind, buckle in and let's get into the flow.
     
