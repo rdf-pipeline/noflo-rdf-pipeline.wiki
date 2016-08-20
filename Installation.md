@@ -40,14 +40,14 @@ javac -version
 sudo yum install java java-devel  # apt-get on Ubuntu
 ```
 
-3. Install noflo from a zipped file release. By convention, we put it in `~/src/rdf-pipeline/noflo-server`:
+6. Install noflo from a zipped file release. By convention, we put it in `~/src/rdf-pipeline/noflo-server`:
 
 ```bash
 mkdir -p ~/src/rdf-pipeline; cd $_
 wget https://github.com/rdf-pipeline/noflo-server/releases/download/v0.0.0/noflo-server.zip; unzip noflo-server  # noflo-server installed in ~/src/rdf-pipeline/noflo-server
 ```
 
-4. Fetch the `noflo-rdf-components`:
+7. Fetch the `noflo-rdf-components`:
 
 ```bash
 cd ~/src/rdf-pipeline
@@ -58,7 +58,7 @@ npm install
 npm link # sudo npm link if you've installed node with a package manager
 ```
 
-5. Hook up the components:
+8. Hook up the components:
 ```bash
 cd ~/src/rdf-pipeline/noflo-server
 npm install
