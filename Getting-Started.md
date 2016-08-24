@@ -1,10 +1,9 @@
 # Quick Introduction
 
-The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  Typically a pipeline will perform some kind of data integration and translation.  It assists software clients in transforming
-sourced data into other formats (e.g. json, xml, jsonld or FHIR) in a pluggable, loosely coupled way. This version is implemented in JavaScript/EcmaScript and node.js; the [original version](https://github.com/rdf-pipeline/framework) was implemented in Perl and Apache.
+The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  Each node in the pipeline can process and store data.  Typically a pipeline will perform some kind of data integration and translation.  This version is implemented in JavaScript/EcmaScript and node.js using NoFlo; the [original version](https://github.com/rdf-pipeline/framework) was implemented in Perl and Apache.
 
-We assume you have installed [noflojs](http://noflojs.org/) and the [RDF pipeline](./Installation) code (the pipeline is layered over noflojs, in turn layered over node).
-See the [Installation](./Installation) wiki page to learn how.
+# Prerequisites
+* [Installation](./Installation) 
 
 # Reader Motivation
 
