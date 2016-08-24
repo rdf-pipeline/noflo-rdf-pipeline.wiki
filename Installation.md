@@ -1,10 +1,11 @@
-# RDF-Pipeline Installation
+# Installation
 
 ## Orientation
 
-The RDF pipeline is layered on node 4.2.2 and noflo. So you need to install each in turn and then finally link up the RDF noflo components.
+The RDF Pipeline Framework is layered on node.js 4.2.2 and noflo. So you need to install each in turn and then finally link up the RDF Pipeline Framework components.
 
-You can install LPI and noflo on your Linux machine or on a [VirtualBox](http://www.virtualbox.org/) virtual machine.
+## Platforms
+The RDF Pipeline Framework has only been tested on Linux (Centos 7.1, Ubuntu 14.04 and Ubuntu 16.04).
 
 ## Steps
 
@@ -12,7 +13,7 @@ This sequence of steps install noflo on your local Linux computer. It has been t
 
 0. Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your network device "bridged" so you can ssh into the virtual machine.
 
-1. Install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but its a little more involved to use.
+1. Install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but it's a little more involved to use.
 
 2. Configure nvm for use as directed in the previous step and at the website.
 
