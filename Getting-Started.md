@@ -7,33 +7,22 @@ This page walks you through the process of getting a simple pipeline running in 
 
 The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  A pipeline is a directed graph of nodes, where a connection from node A to node B means that data flows from A to B.  Each node in a pipeline can process and store data.  If a node's input changes, the Framework will fire the node's "updater", which is responsible for updating that node's state.  If the updater changes the node's state, the state change may in turn cause the updaters of other downstream nodes to fire.  Thus, state changes are automatically propagated through the pipeline according to the data dependencies expressed by the pipeline graph, in much the same way that [make](https://en.wikipedia.org/wiki/Make_(software)) or [ant](https://en.wikipedia.org/wiki/Apache_Ant) run commands to update files when their dependencies change.
 
-A "flow based program" is based on nodes, instanciated from components, which are linked together into a directed acyclic graph [TODO: needs truthiness check]. The graph is "started" or run. Data flows into the input ports of some of the nodes,
-are (usually) transformed in some way, and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges.
-The edges convey the data whenever its available. The data is then thought to "flow" through the
-nodes of the graph in an "opportunistic" way as input becomes available. When output is ready to be consumed, it is. The individual nodes are not responsible for coordination in the graph.
-That makes components easier to design, implement and test. They are not responsible for conveying data between nodes. That's the "flow engine's" job. [TODO: needs truthiness check].
-A longer and better description is [here](http://noflojs.org/documentation/) which includes more terminology and distinctions.
-This summary is enough to start: noflo graphs are composed of components that are "hooked up". Hook 'em up right and you can compute useful stuff.
-
-
 # Smoketest
 
-In this section, we'll start the noflo service to make sure our installation works.
+In this section, we'll start the noFlo service to make sure our installation works.  The JavaScript version of the RDF Pipeline Framework uses NoFlo, which is based on node.js.
 
-The simplest graph to run has no nodes and no edges, and therefore doesn't do anything. We use it to test that the noflo server and user interface will spin up.
+The simplest graph to run has no nodes and no edges, and therefore doesn't do anything. We use it to test that the NoFlo server and user interface will spin up.
 Once you're sure it does, your own graphs will be easier to debug.
 
-A few brief caviats:
+A few brief caveats:
 
-1. I personally have installed node using the node version manager [nvm](https://www.npmjs.com/package/nvm). Nvm lets me run multiple versions of node on a single machine so that I can switch between them.
-Currently the RDF Pipeline runs over node 4.2.2, the "long term support" version, as do these examples. Because I use nvm, the paths reported below might be different from yours, especially if you've installed node
-using a package manager like `apt`, `snap`, `yum` or `dnf`.
-2. The next set of commands make sure you are running the version of node and the noflo server you expect. You may have to issue slightly different commands for your shell. Mine are bash specific.
-3. You may want to race ahead immediately. I suggest you don't. Noflo is powerful, but has several moving parts. Be methodical.
-4. Noflo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small steps, bottom up" approach mitigates some of that potential confusion,
+1. For these examples, node.js was installed using using the node version manager [nvm](https://www.npmjs.com/package/nvm).  Nvm lets you run multiple versions of node on a single machine so that you can switch between them.  (Currently the RDF Pipeline Framework runs over node 4.2.2, the "long term support" version, as do these examples. )  However, there are other ways to install node.js.  As a consequence, the paths reported below might be different from yours, especially if you've installed node using a package manager like `apt`, `snap`, `yum` or `dnf`.
+2. The next set of commands make sure you are running the version of node and the noflo server you expect. You may have to issue slightly different commands for your shell.  The commands below used `bash`.
+3. You may want to race ahead immediately. We suggest you don't. NoFlo is powerful, but has several moving parts. Be methodical.
+4. NoFlo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small steps, bottom up" approach mitigates some of that potential confusion,
 especially if you are used to other servers that do the logging.
 
-First, let's make sure we can run the noflo server with a nodejs that we expect:
+First, let's make sure we can run the noflo server with a node.js that we expect:
 
 ```bash
 $ type -p node  # dude, where's my node? -p reports the path
@@ -46,7 +35,7 @@ $ type -p noflo-server # dude, where's my noflo-server?
 /home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
 ```
 
-If your shell found the executables you expected and you got versions you expected, let's run an empty graph. Next, run noflo with no input:
+If your shell found the executables you expected and you got versions you expected, let's run an empty graph. Run noflo with no input:
 
 ```bash
 $ noflo-server --graph graphs/none.json  # graph file 'graph/none.json' doesn't exist
@@ -56,7 +45,7 @@ Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
 Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
 ```
 
-Third, point your webbrowser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
+Third, point your web browser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
 ![noflo ui without a graph](images/empty-ui.png)
 
@@ -73,12 +62,12 @@ In this section, we'll run a one node, no edge graph that prints a string litera
 
 ## Run A Graph
 
-Noflojs has a nifty programming tool to create graphs, which you ran above. There was just no graph to edit. Initially, we're going to avoid the graphic user interface and do this graph "by hand". Unless you're a Vulcan, you won't generally hand-edit graphs, but you should know
+NoFlo has a nifty programming tool to create graphs, which you ran above. There was just no graph to edit. Initially, we're going to avoid the graphic user interface and do this graph "by hand". Unless you're a Vulcan, you won't generally hand-edit graphs, but you should know
 what they look like and where they're generally kept.
 
 We'll start with a simple "Hello, LPI!" using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also, but create the graph directly using the programming tool.
 This example is largely stolen from the noflo documentation, but it serves as a useful way to test your noflo installation with a graph. The so called `.fbp` format is a more concise and easier to visualize in my opinion, but noflo-ui
-traffics in .json, so its good to see both.
+traffics in .json, so it's good to see both.
 
 First, let's create the graph.
 
