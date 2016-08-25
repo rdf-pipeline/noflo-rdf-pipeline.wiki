@@ -22,7 +22,7 @@ A few brief caveats:
 4. NoFlo generally doesn't log to standard error, leaving that to individual components. It's easy, therefore, for something to be misconfigured and fail silently. Our "small steps, bottom up" approach mitigates some of that potential confusion,
 especially if you are used to other servers that do the logging.
 
-First, let's make sure we can run the noflo server with a node.js that we expect:
+Since the RDF Pipeline Framework uses the NoFlo server, to begin let's first make sure we can run the NoFlo server with a node.js that we expect:
 
 ```bash
 $ type -p node  # dude, where's my node? -p reports the path
@@ -35,7 +35,7 @@ $ type -p noflo-server # dude, where's my noflo-server?
 /home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
 ```
 
-If your shell found the executables you expected and you got versions you expected, let's run an empty graph. Run noflo with no input:
+If your shell found the executables you expected and you got versions you expected, let's run an empty NoFlo graph. Run noflo with no input:
 
 ```bash
 $ noflo-server --graph graphs/none.json  # graph file 'graph/none.json' doesn't exist
@@ -45,99 +45,25 @@ Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
 Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
 ```
 
-Third, point your web browser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
+Now point your web browser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
 ![noflo ui without a graph](images/empty-ui.png)
 
-Fourth, click on the `default/main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
-can probably create and run graphs. Exit the service above with say `control-C`.
+Next, click on the `default/main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
+can probably create and run graphs. Exit the service above with `control-C`.
 
 So far: noflo runs. Let's run a graph next.
 
-
-
-# Hello LPI!
-
-In this section, we'll run a one node, no edge graph that prints a string literal to standard output. The goal is to understand how to run a simple graph.
-
-## Run A Graph
-
-NoFlo has a nifty programming tool to create graphs, which you ran above. There was just no graph to edit. Initially, we're going to avoid the graphic user interface and do this graph "by hand". Unless you're a Vulcan, you won't generally hand-edit graphs, but you should know
-what they look like and where they're generally kept.
-
-We'll start with a simple "Hello, LPI!" using `noflojs`'s flow-based language (a domain specific language for specifying graphs). We will do the same thing in JSON also, but create the graph directly using the programming tool.
-This example is largely stolen from the noflo documentation, but it serves as a useful way to test your noflo installation with a graph. The so called `.fbp` format is a more concise and easier to visualize in my opinion, but noflo-ui
-traffics in .json, so it's good to see both.
-
-First, let's create the graph.
-
-```bash
-cat graph/lpi0.fbp << EOF
-# graph/lpi0.fbp
-'Hello, LPI!' -> IN Display(Output)
-EOF
-```
-
-Second, convince yourself it's really there. Later we'll learn about error reporting:
-```bash
-cat graphs/lpi0.fbp 
-# graph/lip0.fbp
-'Hello, LPI!' -> IN Display(Output)
-```
-
-This graph will print a (constant) string to standard output.
-
-
-Fourth let's run the graph `lpi0.fbp`. As you saw above, noflo is a service running on the default port 8080 (the port can be set with a switch).
-It will announce various things its doing as it spins up. It will load your graph. It will then start it. We saw this above, but now we'll pay a little more attention.
-
-
-```bash
-$ noflo-server --graph graphs/lpi0.fbp
-Reading graph from /home/mcarifio/src/rdf-pipeline/noflo-server/graphs/lpi0.fbp
-NoFlo runtime 0.5 listening at ws://localhost:8080
-NoFlo UI is available at http://localhost:8080/
-Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
-Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
-Hello, LPI!
-```
-
-Yes, we see `Hello, LPI` on standard output of the noflo server process.
-
-What just happened? The noflo server:
-
-1. Spun up.
-2. Read the .fbp graph directed in the command line (`Reading graph ...`)
-3. Loaded a runtime (`NoFlo runtime ...`) (TODO, components?)
-4. Loaded a UI at `localhost:8080`, the default service (`NoFlo UI ...`)
-5. Did some other stuff I don't yet understand (TODO: understand it)
-6. Ran the `main` graph. One of the nodes in that graph wrote to standard output (`Display(Output)`).
-
-Graphs can also be specified using JSON. A json graph is more verbose than the flow-based programming (`.fbp`), but it's what the noflo-ui builder will produce.
-In general, when you are programming graphs, I anticipate you'll use the UI builder directly rather than editing files directly. Right now, we're just saying hello.
-
-Here's what the graph looks like in the user interface:
-
-![hello, lpi](images/hello-lpi.png)
-
-So far: we can run simple graphs.
-
-
-
-
-
-
 # Hello JSON via the User Interface
 
-In this section, we'll create a simple graph using the noflo user interface using the nifty user interface alluded to above. It's similar to what we created by hand in the previous section.
+In this section, we'll create a simple NoFlo graph using the nifty NoFlo user interface. 
 
 ## Run Redux
 
-First, let's create a graph using the user interface. As before it will be a one node graph with no edges. First, we'll create an "empty" JSON graph `graph/hello.json`.
-This will be the graph we build up.
+First, we'll create an "empty" JSON graph `graph/hello.json`.   In a moment we will add to it.
 
 ```bash
-echo '{}' > graphs/hello.json  # workaround?
+echo '{}' > graphs/hello.json  # This should not yet exist -- it will be created.
 noflo-server --graph graphs/hello.json
 NoFlo runtime 0.5 listening at ws://localhost:8080
 NoFlo UI is available at http://localhost:8080/
@@ -145,14 +71,11 @@ Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
 Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
 ```
 
-
-Second, opening up `http://localhost:8080/` we select the `CORE/Output` component to create a node in the graph. It's `in` port is specified to be the string literal "Hello, JSON". It looks like this:
+Second, opening up `http://localhost:8080/` we select the `CORE/Output` component to create a node in the graph, and specify its `in` port to receive the string literal "Hello, JSON". It should look like this:
 
 ![noflo ui without a graph](images/hello-json.png)
 
-
 Third, having set up the graph, we run it. At the command line we see:
-
 
 ```bash
 noflo-server --graph graphs/hello.json
@@ -196,10 +119,7 @@ cat graphs/hello.json
 }
 ```
 
-The JSON rendition is somewhat more verbose than the `.fbp` one-liner above, but it describes the same thing. You can also fashion these graphs by hand, but you'll need to read it's associated JSON schema to fashion them. This can be time consuming.
-
-So far: we've done two "hello" graphs. We did one graph manually as a `.fbp` file using noflo's domain specific syntax. Then we we did it again, using the noflo user interface and generating a `.json` file. In each case we had a very simple graph (one node, no edges).
-We were able to write to standard output.
+You can also fashion these JSON graph definitions by hand, but you'll need to read it's associated JSON schema to fashion them. This can be time consuming.  You can also use `.fpb` files (flow-based-programming), but we will not discuss that format.
 
 # A Pipeline  
 
