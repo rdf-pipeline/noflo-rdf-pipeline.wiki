@@ -71,7 +71,7 @@ Second, open `http://localhost:8080/` in your browser and select the `CORE/Outpu
 
 ![noflo ui without a graph](images/hello-json.png)
 
-Third, having set up the graph, we run it by clicking the green "Run" triangle. At the command line we see:
+Third, having set up the graph, we run it by clicking the green "Run" triangle in the upper right corner. At the command line we see:
 
 ```bash
 noflo-server --graph graphs/hello.json
@@ -115,16 +115,13 @@ cat graphs/hello.json
 }
 ```
 
-You can create or edit these JSON graph definitions by hand if you want, thought the graphical user interface is usually easier.  You can also use `.fpb` files (flow-based-programming) instead of JSON, but we will not discuss that format.
+You can create or edit these JSON graph definitions by hand if you want.  You can also use `.fpb` files (flow-based-programming) instead of JSON, but we will not discuss that format.
 
 # A Pipeline  
 
 ## Read, Transform, Write
 
-In this section, we'll create a graph with several nodes and edges that transforms data. This is more like a pipeline. It's prototypical of the kinds of applications you'll write.
-
-The example will read from a file in `.jsonld` format, extract a section of the file, write it to intermediate locations and then summarize the computation. Each node in the pipeline is a javascript component. Some of the components are "core" in that
-they come with noflo. Other's come with the Legacy Pipeline Interface. They are "hooked together" into a flow based program.
+In this section, we'll create a pipeline, with multiple nodes and edges, that transforms data and uses the RDF Pipeline Framework -- not just NoFlo.   The pipeline will read from a file in `.jsonld` format, extract a section of the file, write it to intermediate locations and then summarize the computation.  Each node in this pipeline is created from a pre-existing component.  Later we will see how you can create your own components by defining your own updaters. 
 
 ## Wire It Up
 
@@ -170,6 +167,9 @@ wc /tmp/fhir.txt /tmp/cmumps.txt
 
 So far: we've done a "load and extract" program. It's convenient that the input data is in jsonld format, nonetheless we still need a component that understnd the semantics of the input and can extract the demographics. In general, as an application developer, you know your data's layout and format.
 LPI simplifies the plumbing and lets you reuse commonly occurring patterns.
+
+# TODO
+@@ TODO: 1. Use a node with two inputs, so that the user will see that it waits until both inputs are ready before firing the updater.  2. Show how to write your own updater and component @@
 
 # Conclusion
 
