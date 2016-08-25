@@ -1,17 +1,12 @@
-# Quick Introduction
-
-The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  Each node in the pipeline can process and store data.  Typically a pipeline will perform some kind of data integration and translation.  This version is implemented in JavaScript/EcmaScript and node.js using NoFlo; the [original version](https://github.com/rdf-pipeline/framework) was implemented in Perl and Apache.
+This page walks you through the process of getting a simple pipeline running in the RDF Pipeline Framework.
 
 # Prerequisites
 * [Installation](./Installation) 
 
+# Background concepts
 
+The RDF Pipeline Framework allows dataflow pipelines to be created and executed.  A pipeline is a directed graph of nodes, where a connection from node A to node B means that data flows from A to B.  Each node in a pipeline can process and store data.  If a node's input changes, the Framework will fire the node's "updater", which is responsible for updating that node's state.  If the updater changes the node's state, the state change may in turn cause the updaters of other downstream nodes to fire.  Thus, state changes are automatically propagated through the pipeline according to the data dependencies expressed by the pipeline graph, in much the same way that [make](https://en.wikipedia.org/wiki/Make_(software)) or [ant](https://en.wikipedia.org/wiki/Apache_Ant) run commands to update files when their dependencies change.
 
-This is a lot to know. But you don't have to know a lot to get started. We try to summarize the important points of our supporting technologies when we use them, so you don't have to guess the "touchpoints."
-With all this orientation in mind, buckle in and let's get into the flow.
-    
-# Flow-based Programming in a Paragraph
-    
 A "flow based program" is based on nodes, instanciated from components, which are linked together into a directed acyclic graph [TODO: needs truthiness check]. The graph is "started" or run. Data flows into the input ports of some of the nodes,
 are (usually) transformed in some way, and then flow into the output ports of those nodes. The output of one node can be "piped" into the input of another "downstream" over graph edges.
 The edges convey the data whenever its available. The data is then thought to "flow" through the
