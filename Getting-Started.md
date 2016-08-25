@@ -52,15 +52,11 @@ Now point your web browser at `http://localhost:8080/`. You should see no nodes,
 Next, click on the `default/main` graph (upper left). If you see a long list of components, some prefixed with `RDF-COMPONENTS`, then your installation can find important components and you
 can probably create and run graphs. Exit the service above with `control-C`.
 
-So far: noflo runs. Let's run a graph next.
-
-# Hello JSON via the User Interface
-
-In this section, we'll create a simple NoFlo graph using the nifty NoFlo user interface. 
+So far: NoFlo runs. Now let's run a graph, to be sure that NoFlo can also do that.
 
 ## Run Redux
 
-First, we'll create an "empty" JSON graph `graph/hello.json`.   In a moment we will add to it.
+First, we'll create an empty JSON graph `graph/hello.json`.   In a moment we will add to it.
 
 ```bash
 echo '{}' > graphs/hello.json  # This should not yet exist -- it will be created.
@@ -71,11 +67,11 @@ Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
 Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
 ```
 
-Second, opening up `http://localhost:8080/` we select the `CORE/Output` component to create a node in the graph, and specify its `in` port to receive the string literal "Hello, JSON". It should look like this:
+Second, open `http://localhost:8080/` in your browser and select the `CORE/Output` component to create a node in the graph.  Specify its `in` port to receive the string literal "Hello, JSON". It should look like this:
 
 ![noflo ui without a graph](images/hello-json.png)
 
-Third, having set up the graph, we run it. At the command line we see:
+Third, having set up the graph, we run it by clicking the green "Run" triangle. At the command line we see:
 
 ```bash
 noflo-server --graph graphs/hello.json
@@ -86,9 +82,9 @@ Default permissions are protocol:component, protocol:runtime, protocol:graph, pr
 Hello, JSON!
 ```
 
-Note that we selected a component that writes to standard output. In a later exercise, we'll write to the user interface directly.
+Note that the `CORE/Output` component writes to standard output. In a later exercise, we'll write to the user interface directly.
 
-Finally we exit with `control-C` and find that noflo has saved a graph for us:
+Finally we exit with `control-C` and find that noflo has saved the modified graph for us in the JSON file:
 
 ```bash
 cat graphs/hello.json
@@ -119,7 +115,7 @@ cat graphs/hello.json
 }
 ```
 
-You can also fashion these JSON graph definitions by hand, but you'll need to read it's associated JSON schema to fashion them. This can be time consuming.  You can also use `.fpb` files (flow-based-programming), but we will not discuss that format.
+You can create or edit these JSON graph definitions by hand if you want, thought the graphical user interface is usually easier.  You can also use `.fpb` files (flow-based-programming) instead of JSON, but we will not discuss that format.
 
 # A Pipeline  
 
