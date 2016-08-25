@@ -5,27 +5,6 @@ The RDF Pipeline Framework allows dataflow pipelines to be created and executed.
 # Prerequisites
 * [Installation](./Installation) 
 
-# Reader Motivation
-
-We assume you want to learn about the rdf-pipeline to eventually write applications that make use of the framework. There's a lot to this, but we start with small steps.
-This page presents a sequence of
-"walk-throughs" starting with the simplest and progressing to something of interest and usefulness without becoming overwhelming.
-
-
-# Prerequisites
-
-We assume that you are familiar with:
-
-1. [javascript](https://es5.github.io/), [json](http://www.json.org/), [jsonld](http://json-ld.org/) and (eventually) [json-schema](http://json-schema.org/documentation.html) to review the pipeline components and some of the data translation examples.
-2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest for your own application development. You don't need to be a node guru, however, to get started.
-3. [gruntjs](http://gruntjs.com/), a javascript task runner. You can live without knowing much grunt, but as you progress with the RDF pipeline, you might want to
-   add your own tasks. (Currently the installation doesn't specifically use grunt, but that's a temporary measure and will eventually change.)
-3. [The Resource Description Framework (RDF)](https://www.w3.org/RDF/), at least [the highlights](http://dbooth.org/2015/key/key-slides.pdf). RDF is both a specific specification and also a term for a family of technologies, including for example, jsonld which can be considered "RDF over json."
-   
-4. [flow based programming (paywall)](https://www.amazon.com/dp/B004PLO66O) and its [support in noflo](http://www.jpaulmorrison.com/fbp/noflo.html).
-   (This is more advanced and can await later review.)
-5. [Noflojs](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will run/execute/evaluate.
-6. [VirtualBox](http://www.virtualbox.org/) Optionally, if you want to install noflo on a virtual machine, we will (very tersely!) summarize how spin up a virtual machine that you can ssh into.
 
 
 This is a lot to know. But you don't have to know a lot to get started. We try to summarize the important points of our supporting technologies when we use them, so you don't have to guess the "touchpoints."
@@ -295,3 +274,12 @@ LPI simplifies the plumbing and lets you reuse commonly occurring patterns.
 # Conclusion
 
 You've completed the walkthrough. You got the simplest graph to run (no nodes, no edges), a few "hello" graphs to run and finally something simple but representative, a graph that extracts some data.
+
+# References
+1. [The RDF Pipeline Framework: Automating Distributed, Dependency-Driven Data Pipelines](http://dbooth.org/2013/dils/pipeline/Booth_pipeline.pdf).  Provides concepts and background on the RDF Pipeline Framework, though the examples use the Perl/Apache version.
+5. [NoFlo](http://noflojs.org/documentation/) itself, specifically [components](http://noflojs.org/documentation/components/) and [graphs](http://noflojs.org/documentation/json/). Graphs are what you will run/execute/evaluate.
+4. [flow based programming (paywall)](https://www.amazon.com/dp/B004PLO66O) and its [support in noflo](http://www.jpaulmorrison.com/fbp/noflo.html).
+   (This is more advanced and can await later review.)
+2. [node](https://nodejs.org/) and [npm](https://www.npmjs.com/) to install noflojs and any additional modules of interest for your own application development. You don't need to be a node guru, however, to get started.
+3. [gruntjs](http://gruntjs.com/), a javascript task runner. You can live without knowing much grunt, but as you progress with the RDF Pipeline Framework, you might want to add your own tasks. (Currently the installation doesn't specifically use grunt, but that may change.)
+6. [VirtualBox](http://www.virtualbox.org/) Optionally, you may want to install noflo on a virtual machine that you can ssh into.
