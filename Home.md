@@ -31,8 +31,8 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
     $ git clone https://github.com/rdf-pipeline/noflo-rdf-components.git
     $ cd noflo-rdf-components
     $ git checkout develop
-    $ npm link noflo-nodejs
     $ npm install
+    $ npm link noflo-nodejs
 
 Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
 
