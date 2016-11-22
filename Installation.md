@@ -60,14 +60,6 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
     $ npm install
     $ npm link noflo-nodejs
 
-Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
-
-    $ noflo-ui --host localhost --port 8080
-    $ echo "{}" > output.json
-    $ node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph output.json --save-graph output.json
-
-The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/)
-
 # Smoketest
 
 In this section, we'll start the noFlo service to make sure our installation works.  The JavaScript version of the RDF Pipeline Framework uses NoFlo, which is based on node.js.
@@ -92,21 +84,21 @@ $ type -p node  # dude, where's my node? -p reports the path
 $ node --version # yup, that's the version
 v4.2.2
 
-$ type -p noflo-server # dude, where's my noflo-server?
-/home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-server
+$ type -p noflo-ui # dude, where's my noflo-ui?
+/home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-ui
 ```
 
-If your shell found the executables you expected and you got versions you expected, let's run an empty NoFlo graph. Run noflo with no input:
+If your shell found the executables you expected and you got versions you expected, let's run an empty NoFlo graph. Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
 
 ```bash
-$ noflo-server --graph graphs/none.json  # graph file 'graph/none.json' doesn't exist
-NoFlo runtime 0.5 listening at ws://localhost:8080
-NoFlo UI is available at http://localhost:8080/
-Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
-Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+noflo-ui --host localhost --port 8080 & sleep 1
+echo "{}" > output.json
+node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph output.json --save-graph output.json
 ```
 
-Now point your web browser at `http://localhost:8080/`. You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
+The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/)
+
+Now point your web browser at [localhost:3569](http://localhost:3569/). You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
 ![noflo ui without a graph](images/empty-ui.png)
 
@@ -121,25 +113,16 @@ First, we'll create an empty JSON graph `graph/hello.json`.   In a moment we wil
 
 ```bash
 echo '{}' > graphs/hello.json  # This should not yet exist -- it will be created.
-noflo-server --graph graphs/hello.json
-NoFlo runtime 0.5 listening at ws://localhost:8080
-NoFlo UI is available at http://localhost:8080/
-Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
-Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph graphs/hello.json --save-graph graphs/hello.json
 ```
 
-Second, open `http://localhost:8080/` in your browser and select the `CORE/Output` component to create a node in the graph.  Specify its `in` port to receive the string literal "Hello, JSON". It should look like this:
+Second, open [localhost:3569](http://localhost:3569/) in your browser and select the `CORE/Output` component to create a node in the graph.  Specify its `in` port to receive the string literal "Hello, JSON". It should look like this:
 
 ![noflo ui without a graph](images/hello-json.png)
 
 Third, having set up the graph, we run it by clicking the green "Run" triangle in the upper right corner. At the command line we see:
 
-```bash
-noflo-server --graph graphs/hello.json
-NoFlo runtime 0.5 listening at ws://localhost:8080
-NoFlo UI is available at http://localhost:8080/
-Using /home/mcarifio/src/rdf-pipeline/noflo-server for noflo-ui
-Default permissions are protocol:component, protocol:runtime, protocol:graph, protocol:network, component:getsource, component:setsource
+```
 Hello, JSON!
 ```
 
