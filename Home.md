@@ -2,8 +2,8 @@ This wiki provides documentation on the RDF Pipeline Framework (JavaScript versi
 
 This repository contains software that is built on top of other repositories under the rdf-pipeline.  Specificially, a user should install the software in this order: 
 
-* [noflo-server](https://github.com/rdf-pipeline/noflo-ui)
-* [noflo-server](https://github.com/rdf-pipeline/noflo-nodejs)
+* [noflo-ui](https://github.com/rdf-pipeline/noflo-ui)
+* [noflo-nodejs](https://github.com/rdf-pipeline/noflo-nodejs)
 * [noflo-rdf-components](https://github.com/rdf-pipeline/noflo-rdf-components)
 * [noflo-rdf-pipeline](https://github.com/rdf-pipeline/noflo-rdf-pipeline)
 
