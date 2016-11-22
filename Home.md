@@ -7,7 +7,7 @@ This repository contains software that is built on top of other repositories und
 * [noflo-rdf-components](https://github.com/rdf-pipeline/noflo-rdf-components)
 * [noflo-rdf-pipeline](https://github.com/rdf-pipeline/noflo-rdf-pipeline)
 
-== Instructions ==
+## Instructions ##
 
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
@@ -33,3 +33,8 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
     $ git checkout develop
     $ npm link noflo-nodejs
     $ npm install
+
+Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
+
+    $ noflo-ui --host localhost --port 3005
+    $ node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:3005/ --save-graph output.json
