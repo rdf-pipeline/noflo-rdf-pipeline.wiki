@@ -33,33 +33,40 @@ $ node -p -e 'process.cwd()' # run a one-liner
 /home/you/src/rdf-pipeline/noflo-rdf-pipeline.wiki
 ```
 
-<li> Install noflo from a zipped file release. By convention, we put it in `~/src/rdf-pipeline/noflo-server`:
+## Develop Branch Instructions ##
 
-```bash
-mkdir -p ~/src/rdf-pipeline; cd $_
-wget https://github.com/rdf-pipeline/noflo-server/releases/download/v0.0.0/noflo-server.zip; unzip noflo-server  # noflo-server installed in ~/src/rdf-pipeline/noflo-server
-```
+Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
-<li> Fetch the `noflo-rdf-components`:
+    $ git clone https://github.com/rdf-pipeline/noflo-ui.git
+    $ cd noflo-ui
+    $ git checkout develop
+    $ npm install
+    $ grunt build
+    $ npm link
 
-```bash
-cd ~/src/rdf-pipeline
-git clone git@github.com:rdf-pipeline/noflo-rdf-components;
-cd noflo-ref-components
-git checkout develop
-npm install
-npm link # sudo npm link if you've installed node with a package manager
-```
+Clone the noflo-nodejs repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
-<li> Hook up the components:
-```bash
-cd ~/src/rdf-pipeline/noflo-server
-npm install
-grunt clean build  ## avoid this step if you unzipped from a zipped release ... which you did
-npm link # sudo npm link if you've installed node with a package manager
-npm link noflo-rdf-components
-```
-</ol>
+    $ git clone https://github.com/rdf-pipeline/noflo-nodejs.git
+    $ cd noflo-nodejs
+    $ git checkout develop
+    $ npm install
+    $ npm link
+
+Clone the noflo-rdf-components repository and checkout the develop branch. Then add the noflo-nodejs to the project.
+
+    $ git clone https://github.com/rdf-pipeline/noflo-rdf-components.git
+    $ cd noflo-rdf-components
+    $ git checkout develop
+    $ npm install
+    $ npm link noflo-nodejs
+
+Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
+
+    $ noflo-ui --host localhost --port 8080
+    $ echo "{}" > output.json
+    $ node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph output.json --save-graph output.json
+
+The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/)
 
 # Smoketest
 
