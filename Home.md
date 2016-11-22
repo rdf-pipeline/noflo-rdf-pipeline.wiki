@@ -7,7 +7,7 @@ This repository contains software that is built on top of other repositories und
 * [noflo-rdf-components](https://github.com/rdf-pipeline/noflo-rdf-components)
 * [noflo-rdf-pipeline](https://github.com/rdf-pipeline/noflo-rdf-pipeline)
 
-## Instructions ##
+## Develop Branch Instructions ##
 
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
