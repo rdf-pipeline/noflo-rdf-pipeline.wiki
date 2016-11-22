@@ -36,7 +36,7 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
 
 Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
 
-    $ noflo-ui --host localhost --port 3005
-    $ node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:3005/ --save-graph output.json
+    $ noflo-ui --host localhost --port 8080
+    $ node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --save-graph output.json
 
 The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/)
