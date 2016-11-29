@@ -96,7 +96,12 @@ echo "{}" > output.json
 node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph output.json --save-graph output.json
 ```
 
-The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/)
+The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [localhost:3569/node/](http://localhost:3569/node/) . 
+
+**Explanation:**
+* Our components are not compatible with the noflo UI code, so they need to be in separate repositories.  
+* There are two ports being used, for two servers:  8080 serves the NoFlo GUI to the browser; 3569
+node.js is used to run our own server on port 3569, and serves information about the nodes in the currently running pipeline.  For example, by accessing [localhost:3569/node/](http://localhost:3569/node/) you can now see a list of nodes in the current pipeline.  By clicking on one of the nodes listed, you can see detailed information about that node.
 
 Now point your web browser at [localhost:3569](http://localhost:3569/). You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
