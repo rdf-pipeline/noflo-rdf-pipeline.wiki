@@ -102,6 +102,7 @@ The UI can now be accessed at [localhost:3569](http://localhost:3569/) and [loca
 * Our components are not compatible with the noflo UI code, so they need to be in separate repositories.  
 * There are two ports being used, for two servers:  8080 serves the NoFlo GUI to the browser; 3569
 node.js is used to run our own server on port 3569, and serves information about the nodes in the currently running pipeline.  For example, by accessing [localhost:3569/node/](http://localhost:3569/node/) you can now see a list of nodes in the current pipeline.  By clicking on one of the nodes listed, you can see detailed information about that node.
+* We have modified noflo-ui to redirect 8080/node (or whatever port is specified) to 3569/node .
 
 Now point your web browser at [localhost:3569](http://localhost:3569/). You should see no nodes, no edges and the execution will be finished. It will resemble something like this:
 
