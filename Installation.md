@@ -167,4 +167,4 @@ cat graphs/hello.json
 
 You can create or edit these JSON graph definitions by hand if you want.  You can also use `.fpb` files (flow-based-programming) instead of JSON, but we will not discuss that format.
 
-After you have installed the parts, you can move on to [Getting Started](Getting-Started-With-the-RDF-Pipeline) to get started.
+After you have installed the parts, you can move on to [Getting Started](Getting-Started-With-the-RDF-Pipeline) to start building pipelines.
