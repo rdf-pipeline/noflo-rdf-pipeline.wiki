@@ -24,7 +24,14 @@ sudo yum install nodejs
 ```
 </li>
 
-<li> Configure nvm for use as directed in the previous step and at the website.
+<li> Install and configure nvm.
+```bash
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
+export NVM_DIR="/home/dbooth/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
+nvm install v4.2.2
+```
+</li>
 
 <li> Install nodejs v4.2.2:
 ```bash
