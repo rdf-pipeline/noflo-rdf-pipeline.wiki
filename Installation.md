@@ -15,6 +15,14 @@ This sequence of steps installs noflo on your local Linux computer. It has been 
 <li> Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your network device "bridged" so you can ssh into the virtual machine.
 
 <li> Install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but it's a little more involved to use.
+```bash
+cd ~
+# If nodejs was previously installed, you might need to do:
+sudo yum erase nodejs
+# Then do:
+sudo yum install nodejs
+```
+</li>
 
 <li> Configure nvm for use as directed in the previous step and at the website.
 
