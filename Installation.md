@@ -10,7 +10,7 @@ This sequence of steps installs the noflo version of the RDF Pipeline Framework 
 Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your network device "bridged" so you can ssh into the virtual machine.
 
 ## 2. Install java jdk
-Java is only used by some pipelines, but if it isn't installed then later attempts to run ```npm install``` will fail.
+Java is only used by some pipelines, but if it isn't installed then later attempts to run ```npm install``` will fail.  See [issue 74](https://github.com/rdf-pipeline/noflo-rdf-pipeline/issues/74).
 
 ```bash
 sudo yum install java-1.7.0-openjdk
