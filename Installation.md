@@ -36,6 +36,7 @@ nvm install v4.2.2
 ```bash
 nvm install v4.2.2
 ```
+</li>
 
 <li> Test it:
 
@@ -46,6 +47,7 @@ $ node --version # report the version
 $ node -p -e 'process.cwd()' # run a one-liner
 /home/you
 ```
+</li>
 </ol>
 
 ## 3. Install noflo-ui from the RDF Pipeline Framework
