@@ -50,6 +50,7 @@ $ node --version # report the version
 $ node -p -e 'process.cwd()' # run a one-liner
 /home/you
 ```
+</ol>
 
 ### 3. Install noflo-ui from the RDF Pipeline Framework
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
