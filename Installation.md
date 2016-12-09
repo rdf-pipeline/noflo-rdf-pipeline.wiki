@@ -113,10 +113,10 @@ $ type -p noflo-ui # dude, where's my noflo-ui?
 /home/mcarifio/.nvm/versions/node/v4.2.2/bin/noflo-ui
 ```
 
-If your shell found the executables you expected and you got versions you expected, let's run an empty NoFlo graph. Run the noflo-ui and noflo-nodejs (from the noflo-rdf-components repository).
+If your shell found the executables you expected and you got versions you expected, let's run an empty NoFlo graph. Run the noflo-ui and noflo-nodejs from the noflo-rdf-components repository:
 
 ```bash
-cd ~
+cd ~/noflo-rdf-components
 noflo-ui --host localhost --port 8080 & sleep 1
 echo "{}" > output.json
 node node_modules/.bin/noflo-nodejs --register false --host localhost --port 3569 --secret mysecret --ide http://localhost:8080/ --graph output.json --save-graph output.json
