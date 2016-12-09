@@ -52,6 +52,7 @@ $ node -p -e 'process.cwd()' # run a one-liner
 
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
+    $ cd ~
     $ git clone https://github.com/rdf-pipeline/noflo-ui.git
     $ cd noflo-ui
     $ git checkout develop
@@ -61,6 +62,7 @@ Clone the noflo-ui repository and checkout the develop branch. Follow the instru
 
 Clone the noflo-nodejs repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
+    $ cd ~
     $ git clone https://github.com/rdf-pipeline/noflo-nodejs.git
     $ cd noflo-nodejs
     $ git checkout develop
@@ -69,6 +71,7 @@ Clone the noflo-nodejs repository and checkout the develop branch. Follow the in
 
 Clone the noflo-rdf-components repository and checkout the develop branch. Then add the noflo-nodejs to the project.
 
+    $ cd ~
     $ git clone https://github.com/rdf-pipeline/noflo-rdf-components.git
     $ cd noflo-rdf-components
     $ git checkout develop
