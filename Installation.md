@@ -14,6 +14,7 @@ You can install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform p
 
 <ol>
 <li> Install nodejs:
+
 ```bash
 cd ~
 # If nodejs was previously installed, you might need to do:
@@ -24,6 +25,7 @@ sudo yum install nodejs
 </li>
 
 <li> Install and configure nvm:
+
 ```bash
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
 export NVM_DIR="/home/dbooth/.nvm"
@@ -33,6 +35,7 @@ nvm install v4.2.2
 </li>
 
 <li> Install nodejs v4.2.2:
+
 ```bash
 nvm install v4.2.2
 ```
