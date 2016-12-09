@@ -12,8 +12,7 @@ Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your net
 ## 2. Install nodejs 4.2.2 and nvm
 You can install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but it's a little more involved to use.
 
-<ol>
-<li> Install nodejs:
+a. Install nodejs:
 
 ```bash
 cd ~
@@ -22,9 +21,8 @@ sudo yum erase nodejs
 # Then do:
 sudo yum install nodejs
 ```
-</li>
 
-<li> Install and configure nvm:
+b. Install and configure nvm:
 
 ```bash
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
@@ -32,16 +30,13 @@ export NVM_DIR="/home/dbooth/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
 nvm install v4.2.2
 ```
-</li>
-
-<li> Install nodejs v4.2.2:
+c. Install nodejs v4.2.2:
 
 ```bash
 nvm install v4.2.2
 ```
-</li>
 
-<li> Test it:
+d. Test it:
 
 ```bash
 $ node --version # report the version
@@ -50,8 +45,6 @@ $ node --version # report the version
 $ node -p -e 'process.cwd()' # run a one-liner
 /home/you
 ```
-</li>
-</ol>
 
 ## 3. Install noflo-ui from the RDF Pipeline Framework
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
