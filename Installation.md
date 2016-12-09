@@ -44,8 +44,9 @@ nvm install v4.2.2
 $ node --version # report the version
 4.2.2
 
+$ cd ~
 $ node -p -e 'process.cwd()' # run a one-liner
-/home/you/src/rdf-pipeline/noflo-rdf-pipeline.wiki
+/home/you
 ```
 
 ## Develop Branch Instructions ##
