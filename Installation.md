@@ -16,6 +16,7 @@ Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your net
 ### 2. Install nodejs 4.2.2 and nvm
 You can install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but it's a little more involved to use.
 
+<ol>
 <li> Install nodejs:
 ```bash
 cd ~
