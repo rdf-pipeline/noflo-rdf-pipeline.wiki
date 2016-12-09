@@ -8,7 +8,7 @@ The RDF Pipeline Framework has only been tested on Linux platforms: Centos 7.1, 
 
 ## Installation Steps
 
-This sequence of steps installs noflo on your local Linux computer. I
+This sequence of steps installs the noflo version of the RDF Pipeline Framework on your local Linux computer. 
 
 ### 1. (Optional) Install a VM.
 Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your network device "bridged" so you can ssh into the virtual machine.
