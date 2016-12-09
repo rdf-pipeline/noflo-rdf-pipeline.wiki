@@ -9,6 +9,13 @@ This sequence of steps installs the noflo version of the RDF Pipeline Framework 
 ## 1. (Optional) Install a VM.
 Optionally, install Centos 7.1 or Ubuntu 16.04 as virtual machine. Make your network device "bridged" so you can ssh into the virtual machine.
 
+## 2. Install java jdk
+Java is only used by some pipelines, but if it isn't installed then later attempts to run ```npm install``` will fail.
+
+```bash
+sudo yum install java-1.7.0-openjdk
+```
+
 ## 2. Install nodejs 4.2.2 and nvm
 You can install nodejs 4.2.2 using either [nvm](http://nvm.sh) or the platform package manager. Nvm has the benefit that it will let you specify a particular version but it's a little more involved to use.
 
