@@ -83,7 +83,7 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
     $ npm install
     $ npm link noflo-nodejs
 
-### 6. Smoketest
+### 6. Test your installation
 
 In this section, we'll start the noFlo service to make sure our installation works.  The JavaScript version of the RDF Pipeline Framework uses NoFlo, which is based on node.js.
 
