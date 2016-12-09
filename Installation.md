@@ -51,7 +51,7 @@ $ node -p -e 'process.cwd()' # run a one-liner
 /home/you
 ```
 
-### Install noflo-ui from the RDF Pipeline Framework
+### 3. Install noflo-ui from the RDF Pipeline Framework
 Clone the noflo-ui repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
     $ cd ~
@@ -62,7 +62,7 @@ Clone the noflo-ui repository and checkout the develop branch. Follow the instru
     $ grunt build
     $ npm link
 
-### Install noflo-nodejs from the RDF Pipeline Framework
+### 4. Install noflo-nodejs from the RDF Pipeline Framework
 Clone the noflo-nodejs repository and checkout the develop branch. Follow the instructions in the README.md to install the branch globally via npm link.
 
     $ cd ~
@@ -72,7 +72,7 @@ Clone the noflo-nodejs repository and checkout the develop branch. Follow the in
     $ npm install
     $ npm link
 
-### Install noflo-rdf-components from the RDF Pipeline Framework
+### 5. Install noflo-rdf-components from the RDF Pipeline Framework
 Clone the noflo-rdf-components repository and checkout the develop branch. Then add the noflo-nodejs to the project.
 
     $ cd ~
@@ -82,7 +82,7 @@ Clone the noflo-rdf-components repository and checkout the develop branch. Then 
     $ npm install
     $ npm link noflo-nodejs
 
-### Smoketest
+### 6. Smoketest
 
 In this section, we'll start the noFlo service to make sure our installation works.  The JavaScript version of the RDF Pipeline Framework uses NoFlo, which is based on node.js.
 
