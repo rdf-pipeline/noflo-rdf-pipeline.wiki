@@ -1,3 +1,6 @@
+This document is deprecated. It has been replaced by [a new one](https://github.com/rdf-pipeline/team-docs/blob/master/Installation.md).
+
+
 # Installation
 
 The RDF Pipeline Framework is layered on node.js 4.2.2 and noflo. So you need to install each in turn and then finally link up the RDF Pipeline Framework components.
