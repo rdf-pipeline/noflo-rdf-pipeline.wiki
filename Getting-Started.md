@@ -1,3 +1,6 @@
+This document is deprecated. It has been replaced by [a new one](https://github.com/rdf-pipeline/team-docs/blob/master/Getting-Started.md).
+
+
 This page walks you through the process of getting a simple pipeline running in the RDF Pipeline Framework.
 
 # Table of Contents
