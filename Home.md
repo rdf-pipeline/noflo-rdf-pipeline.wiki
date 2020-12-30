@@ -5,4 +5,4 @@ This repository contains software that is built on top of other repositories und
 * [noflo-ui](https://github.com/rdf-pipeline/noflo-ui) -- We use this to serve the NoFlo GUI to the browser
 * [noflo-nodejs](https://github.com/rdf-pipeline/noflo-nodejs) -- We use this to run the pipeline
 * [noflo-rdf-components](https://github.com/rdf-pipeline/noflo-rdf-components) -- This provide our RDF Pipeline components
-* [noflo-rdf-pipeline](https://github.com/rdf-pipeline/noflo-rdf-pipeline)
+* [noflo-rdf-pipeline](https://github.com/rdf-pipeline/noflo-rdf-pipeline) -- This repo
